@@ -1,0 +1,29 @@
+# Полный прогон тестов при любом пуше в главную ветку.
+name: Full tests
+
+on:
+  push:
+    branches: ['main', 'master']
+
+jobs:
+  ci:
+    name: Full tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e '.[test]'
+
+      - name: Run all tests
+        working-directory: backend
+        run: python -m pytest tests/ -v
