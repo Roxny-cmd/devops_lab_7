@@ -3,6 +3,9 @@ name: Regression test
 on:
   pull_request:
     branches: ['main', 'master']
+  
+  push:
+    branches: [main]
 
 jobs:
   regression:
