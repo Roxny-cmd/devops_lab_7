@@ -1,6 +1,3 @@
-# Регрессионная проверка Pull Request.
-# Запускается при открытии/обновлении PR в главную ветку и прогоняет
-# только один файл тестов — backend/tests/test_user.py.
 name: Regression test
 
 on:
