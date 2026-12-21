@@ -9,7 +9,7 @@ user_backend из лабораторной работы №6: FastAPI + SQLAlche
 подменяет движок на SQLite в памяти.
 """
 
-from .conftest import USERS
+
 
 
 def test_get_existed_user(client):
