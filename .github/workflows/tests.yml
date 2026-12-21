@@ -27,4 +27,6 @@ jobs:
 
       - name: Run all tests
         working-directory: backend
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend
         run: python -m pytest tests/ -v
